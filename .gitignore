@@ -2,4 +2,5 @@
 /agents.md
 node_modules/
 *.zip
-.tool/
+.tool/
+.plan/
