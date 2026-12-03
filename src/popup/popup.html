@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twicaster</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Twicaster</h1>
+      <p class="subtitle">TwitCasting VOD/Live Downloader</p>
+    </header>
+
+    <div id="stream-list-section" class="section">
+      <div id="empty-state" class="hidden">
+        <p>ストリームが検出されていません。</p>
+        <p>TwitCastingのページを開くと自動的に検出され、最新のものが上に追加されます。</p>
+      </div>
+      <div id="streams"></div>
+    </div>
+
+    <div id="stream-detail" class="section hidden">
+      <button id="back-btn" class="btn btn-link">← 戻る</button>
+      <h2 id="stream-title"></h2>
+      <p id="stream-url" class="stream-url"></p>
+      <p id="stream-live-info" class="stream-live-info hidden"></p>
+
+      <div class="form-group">
+        <label>画質</label>
+        <select id="quality-select">
+          <option value="auto">Auto (最高画質)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>開始時間</label>
+        <div class="time-inputs">
+          <input type="text" id="start-seconds" placeholder="秒数" title="秒数で指定">
+          <span class="separator">⇄</span>
+          <input type="text" id="start-hhmmss" placeholder="HH:MM:SS" title="HH:MM:SS形式で指定">
+        </div>
+        <div id="start-presets" class="preset-buttons"></div>
+      </div>
+
+      <div class="form-group">
+        <label>終了時間</label>
+        <div class="time-inputs">
+          <input type="text" id="end-seconds" placeholder="秒数" title="秒数で指定">
+          <span class="separator">⇄</span>
+          <input type="text" id="end-hhmmss" placeholder="HH:MM:SS" title="HH:MM:SS形式で指定">
+        </div>
+        <div id="end-presets" class="preset-buttons"></div>
+      </div>
+
+      <div class="form-group">
+        <label>時間範囲</label>
+        <div id="duration-display" class="duration-display">00:00:00</div>
+      </div>
+
+      <div class="form-group">
+        <label>出力ファイル名</label>
+        <input type="text" id="output-filename" placeholder="video.mp4">
+      </div>
+
+      <div id="progress-container" class="hidden">
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="progress-message" class="progress-message"></p>
+        <p id="progress-detail" class="progress-detail"></p>
+      </div>
+
+      <button id="download-btn" class="btn btn-primary" disabled>ダウンロード</button>
+      <button id="cancel-btn" class="btn btn-danger hidden">ダウンロードを停止</button>
+      <p id="error-message" class="error-message hidden"></p>
+    </div>
+
+    <footer>
+      <span>バージョン <span id="version"></span></span>
+      <span id="storage-info"></span>
+      <label class="debug-toggle-label">
+        <input type="checkbox" id="debug-mode-toggle"> Debug
+      </label>
+    </footer>
+
+    <div id="debug-section" class="debug-section hidden">
+      <div class="debug-header">
+        <span>デバッグログ</span>
+        <div>
+          <button id="copy-debug-logs-btn" class="btn-xs">コピー</button>
+          <button id="clear-debug-logs-btn" class="btn-xs">クリア</button>
+        </div>
+      </div>
+      <div id="debug-logs" class="debug-logs"></div>
+    </div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
